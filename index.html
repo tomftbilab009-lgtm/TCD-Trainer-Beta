@@ -49,6 +49,16 @@ input[type=range]{width:100%;accent-color:var(--acc);height:26px}
 .pc .t b{white-space:nowrap;overflow:hidden;display:block;font-family:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;font-size:16px;font-weight:500;color:#fff}
 .pc .t b small{font-size:11px;color:var(--muted);font-family:Roboto,Arial,sans-serif;margin-left:3px}
 .pc button{width:24px;min-height:24px;height:24px;padding:0;font-size:16px;line-height:1;flex:none;background:#2d3338}
+/* control bar: groups (beam / Doppler / display), range bars, stacked up/down */
+.pc{position:relative;min-width:0;border-top:3px solid transparent}.pc.g-beam{border-top-color:#ffd23f}.pc.g-dop{border-top-color:#5aa9ff}.pc.g-disp{border-top-color:#6c767d}
+.pc .t{min-width:0}.pc .t span{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden}
+.pc .gtag{font-style:normal;font-size:9px;font-weight:500;letter-spacing:.1em;line-height:13px;flex:none}.g-beam .gtag{color:#ffd23f}.g-dop .gtag{color:#5aa9ff}.g-disp .gtag{color:#8d969e}
+.pc .t b.pv{cursor:ew-resize;user-select:none;touch-action:none;text-overflow:clip}
+.pc .rb{display:block;height:2px;background:#2b3035;border-radius:1px;margin-top:2px}.pc .rb em{display:block;height:100%;border-radius:1px;width:0}.g-beam .rb em{background:#ffd23f}.g-dop .rb em{background:#5aa9ff}.g-disp .rb em{background:#8d969e}
+.pc .ud{display:flex;flex-direction:column;gap:2px;flex:none}.pc .ud button{width:22px;height:15px;min-height:15px;font-size:9px;line-height:1}.pc .ud button.on{background:#ffd23f;color:#111}
+.pc input.pin{width:100%;min-width:0;height:20px;font:500 15px 'Roboto Mono',monospace;padding:0 3px;background:#0d1114;color:#fff;border:1px solid #ffd23f;border-radius:2px}
+.pv-bub{position:fixed;z-index:80;pointer-events:none;padding:2px 9px;border-radius:11px;font:700 13px 'Roboto Mono',monospace;white-space:nowrap;background:#ffd23f;color:#111;transform:translateX(-50%)}
+.pv-tip{position:fixed;z-index:80;width:250px;background:#22272c;border:1px solid #3a4148;border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.45;color:#c9d3dc;box-shadow:0 8px 24px rgba(0,0,0,.5)}.pv-tip b{color:#fff;font-weight:500}
 .scr{position:relative;background:#000;overflow:hidden}
 .scr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scr .ov{pointer-events:none}
@@ -69,6 +79,20 @@ input[type=range]{width:100%;accent-color:var(--acc);height:26px}
 .meas b{display:block;font-family:'Roboto Condensed',Roboto,sans-serif;font-size:30px;font-weight:700;line-height:1.15;padding:2px 0 3px;font-variant-numeric:tabular-nums}
 .meas b small{font-size:12px;font-weight:400;color:#555;margin-left:2px}
 .meas b.neg{color:#123fbf}
+/* measurement bar: verdict first, then MFV, PSV/EDV, PI, RI, HR with a trend */
+.meas.mb2{grid-template-columns:1.45fr 1fr 1.2fr .85fr .85fr 1.1fr}
+.mb2>div{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:3px 10px;text-align:left}
+.mb2 span{background:none;color:#55606a;font-size:10px;line-height:13px;height:13px;flex:none;font-weight:500;letter-spacing:.08em;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb2 b{font-size:24px;line-height:26px;height:26px;flex:none;padding:0;white-space:nowrap;overflow:hidden}.mb2 b i{display:inline-block;line-height:26px}.mb2 b i{font-style:normal}.mb2 b i.neg{color:#123fbf}.mb2 b s{text-decoration:none;color:#8d969e;margin:0 3px;font-weight:400}
+.mb2 em{font-style:normal;font-size:11px;line-height:14px;height:14px;flex:none;color:#55606a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:14px}.mb2 em.ok{color:#1d7a46}.mb2 em.out{color:#a0560a}
+.mb2 .mv-card{background:#2d3338;color:#e3e7ea}.mb2 .mv-card span{color:#9fc6ea;letter-spacing:.03em}.mb2 .mv-card b{font:500 15px Roboto,Arial,sans-serif;color:#e3e7ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mb2 .mv-card b.ok{color:#36d07c}.mb2 .mv-card b.out{color:#ffb547}.mb2 .mv-card em{color:#8d969e}
+.mb2 .mv-hr{flex-direction:row;align-items:center;gap:8px}.mb2 .mv-hr div{border-right:0;text-align:left;padding:0}.mb2 .mv-hr>div{display:flex;flex-direction:column;flex:none}.mb2 .mv-tr{flex:1;min-width:40px;display:flex;flex-direction:column}.mb2 #mvSpark{width:100%;height:30px}.mb2 #mvSpark text{font:9px Roboto;fill:#55606a}.mb2 #mvLine{fill:none;stroke:#1f6fb2;stroke-width:1.6;vector-effect:non-scaling-stroke}
+/* by the bar's own width (set from code), not the window */
+.meas.mb2.mb-m{grid-template-columns:1.3fr 1fr 1.25fr .8fr .8fr .7fr}.mb2.mb-m .mv-tr{display:none}.mb2.mb-m b{font-size:21px}.mb2.mb-m>div{padding:3px 7px}.mb2.mb-m .mv-card b{font-size:13px}
+.meas.mb2.mb-n{grid-template-columns:1fr 1.3fr .85fr .85fr .8fr}.mb2.mb-n .mv-card,.mb2.mb-n .mv-tr{display:none}.mb2.mb-n b{font-size:20px}.mb2.mb-n>div{padding:3px 6px}
+.meas.mb2.mb-t{grid-template-columns:repeat(3,minmax(0,1fr))}.mb2.mb-t>div{border-bottom:1px solid #b8bcc0}.mb2.mb-t em{display:none}
+@media(max-width:1180px){.pc .gtag{display:none}}
+
 .calres{position:absolute;left:52px;top:6px;right:44px;font-size:13px;color:#ffd27a;pointer-events:none;text-shadow:0 1px 2px #000}
 /* anatomy */
 .anat{display:flex;flex-direction:column;background:var(--chrome);min-height:0;padding:6px 8px 8px}
@@ -107,6 +131,13 @@ body.mm-off #mmBox{display:none}
 #navDemo{position:absolute;left:50%;transform:translateX(-50%);top:28px;z-index:6;width:min(440px,calc(100% - 16px));background:rgba(22,25,28,.97);border:1px solid #ffb547;border-radius:3px;padding:7px 10px;font-size:13px;line-height:1.45;color:#e3e7ea;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 #navDemo .nd-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffb547;font-weight:500}#navDemo .nd-t{margin:3px 0 6px}#navDemo .nd-b{display:flex;gap:6px;justify-content:flex-end}#navDemo .nd-b button{min-height:24px;padding:1px 9px;font-size:12px}
 body.nav-demo #navUI .nv-col{top:auto;bottom:190px}
+#navUI .nv-rail{position:absolute;right:0;top:118px;bottom:96px;width:46px;touch-action:none;cursor:ns-resize;user-select:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.05));border-left:1px solid #20262b}
+#navUI .nv-rail .lab{position:absolute;left:0;right:0;top:-16px;text-align:center;font-size:10px;letter-spacing:1px;color:#8d969e}
+#navUI .nr-ticks .nr-tk{position:absolute;right:0;height:1px;background:#5c666e}#navUI .nr-ticks .nr-tn{position:absolute;right:18px;font:10px 'Roboto Mono',ui-monospace,monospace;color:#8d969e;transform:translateY(-50%)}
+#navUI .nr-gate{position:absolute;left:0;right:0;background:rgba(255,210,63,.22);border-top:1px solid rgba(255,210,63,.6);border-bottom:1px solid rgba(255,210,63,.6)}
+#navUI .nr-line{position:absolute;left:0;right:0;height:3px;margin-top:-1.5px;background:#ffd23f}
+#navUI .nr-bub{position:absolute;right:50px;height:26px;margin-top:-13px;padding:0 8px;border-radius:13px;background:#ffd23f;color:#111;display:flex;align-items:center;gap:2px;font:700 14px 'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;pointer-events:none;white-space:nowrap}#navUI .nr-bub small{font:500 10px Roboto,sans-serif}
+#navUI .nr-tgt{position:absolute;left:0;right:0;height:0;border-top:2px dashed #ffb547}#navUI .nr-tgt span{position:absolute;right:50px;top:-9px;font-size:11px;color:#ffcf7a;white-space:nowrap;text-shadow:0 1px 2px #000}
 #navPlan button.sm{min-height:24px;padding:1px 8px;font-size:12px}
 .v3dui .seg2{display:flex}.v3dui .seg2 button{flex:1;min-height:26px;white-space:nowrap;font-size:12px;padding:2px 6px}
 .v3dui select{min-height:28px;font-size:13px;padding:2px 6px}.v3dui .ctl{margin:4px 0}.v3dui .ctl label{font-size:12px}.v3dui input[type=range]{height:20px}
@@ -1081,23 +1112,23 @@ ul.umod{list-style:none;padding:0;margin:4px 0 10px}ul.umod li{padding:3px 0;fon
 <div class="work">
   <section class="display" aria-label="Doppler display">
     <div class="params" id="params">
-      <div class="pc"><div class="t"><span>Depth</span><b id="pvDepth">54<small>mm</small></b></div><button data-pp="depth" data-d="-1" aria-label="Depth down">−</button><button data-pp="depth" data-d="1" aria-label="Depth up">+</button></div>
-      <div class="pc"><div class="t"><span>Gate</span><b id="pvGate">10<small>mm</small></b></div><button data-pp="gate" data-d="-1" aria-label="Gate down">−</button><button data-pp="gate" data-d="1" aria-label="Gate up">+</button></div>
-      <div class="pc"><div class="t"><span>Power</span><b id="pvPower">100<small>%</small></b></div><button data-pp="power" data-d="-1" aria-label="Power down">−</button><button data-pp="power" data-d="1" aria-label="Power up">+</button></div>
-      <div class="pc"><div class="t"><span>Gain</span><b id="pvGain">100<small>%</small></b></div><button data-pp="gain" data-d="-1" aria-label="Gain down">−</button><button data-pp="gain" data-d="1" aria-label="Gain up">+</button></div>
-      <div class="pc"><div class="t"><span>Scale</span><b id="pvScale">150<small>cm/s</small></b></div><button data-pp="scale" data-d="-1" aria-label="Scale down">−</button><button data-pp="scale" data-d="1" aria-label="Scale up">+</button></div>
-      <div class="pc"><div class="t"><span>Baseline</span><b id="pvBase">0</b></div><button data-pp="base" data-d="-1" aria-label="Baseline up">−</button><button data-pp="base" data-d="1" aria-label="Baseline down">+</button></div>
+      <div class="pc g-beam" data-g="depth"><div class="t"><span>Depth<em class="gtag">BEAM</em></span><b id="pvDepth" class="pv" data-pp="depth" title="Drag left/right to change fast · double-click to type">54<small>mm</small></b><i class="rb"><em id="rb_depth"></em></i></div><div class="ud"><button data-pp="depth" data-d="1" aria-label="Depth up">▲</button><button data-pp="depth" data-d="-1" aria-label="Depth down">▼</button></div></div>
+      <div class="pc g-beam" data-g="gate"><div class="t"><span>Gate</span><b id="pvGate" class="pv" data-pp="gate" title="Drag left/right to change fast · double-click to type">10<small>mm</small></b><i class="rb"><em id="rb_gate"></em></i></div><div class="ud"><button data-pp="gate" data-d="1" aria-label="Gate up">▲</button><button data-pp="gate" data-d="-1" aria-label="Gate down">▼</button></div></div>
+      <div class="pc g-dop" data-g="power"><div class="t"><span>Power<em class="gtag">DOPPLER</em></span><b id="pvPower" class="pv" data-pp="power" title="Drag left/right to change fast · double-click to type">100<small>%</small></b><i class="rb"><em id="rb_power"></em></i></div><div class="ud"><button data-pp="power" data-d="1" aria-label="Power up">▲</button><button data-pp="power" data-d="-1" aria-label="Power down">▼</button></div></div>
+      <div class="pc g-dop" data-g="gain"><div class="t"><span>Gain</span><b id="pvGain" class="pv" data-pp="gain" title="Drag left/right to change fast · double-click to type">100<small>%</small></b><i class="rb"><em id="rb_gain"></em></i></div><div class="ud"><button data-pp="gain" data-d="1" aria-label="Gain up">▲</button><button data-pp="gain" data-d="-1" aria-label="Gain down">▼</button></div></div>
+      <div class="pc g-disp" data-g="scale"><div class="t"><span>Scale<em class="gtag">DISPLAY</em></span><b id="pvScale" class="pv" data-pp="scale" title="Drag left/right to change fast · double-click to type">150<small>cm/s</small></b><i class="rb"><em id="rb_scale"></em></i></div><div class="ud"><button data-pp="scale" data-d="1" aria-label="Scale up">▲</button><button data-pp="scale" data-d="-1" aria-label="Scale down">▼</button></div></div>
+      <div class="pc g-disp" data-g="base"><div class="t"><span>Baseline</span><b id="pvBase" class="pv" data-pp="base" title="Drag left/right to change fast · double-click to type">0</b><i class="rb"><em id="rb_base"></em></i></div><div class="ud"><button data-pp="base" data-d="1" aria-label="Baseline up">▲</button><button data-pp="base" data-d="-1" aria-label="Baseline down">▼</button></div></div>
     </div>
     <div class="scr" id="mmBox"><canvas id="mm" width="840" height="170"></canvas><canvas class="ov" id="mmOv" width="840" height="170"></canvas></div>
     <div class="chan"><span class="nm" id="chName">R MCA</span><span class="cd" id="chDepth">54</span><span class="rt"><span id="chMon" style="font-weight:500;font-size:12px;color:#ffd38a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px"></span><span id="chDir">→</span><i class="dot" id="chDot"></i><span class="mmsw" id="mmSw" title="Depth graph or Navigator"><button class="on" data-mm="g">Depth graph</button><button data-mm="n">Navigator</button></span><span style="white-space:nowrap">2 PW</span><button class="q" data-h="spec" aria-label="Explain the display">?</button></span></div>
     <div class="scr" id="specBox"><canvas id="spec" width="840" height="380"></canvas><canvas class="ov" id="specOv" width="840" height="380"></canvas><div class="calres" id="calRes"></div></div>
-    <div class="meas" id="meas">
-      <div><span>PEAK</span><b id="vPSV">—</b></div>
-      <div><span>MEAN</span><b id="vMFV">—</b></div>
-      <div><span>DIAST</span><b id="vEDV">—</b></div>
-      <div><span>PI</span><b id="vPI">—</b></div>
-      <div><span>RI</span><b id="vRI">—</b></div>
-      <div><span>HR</span><b id="vHR">—</b></div>
+    <div class="meas mb2" id="meas">
+      <div class="mv-card"><span id="mvHd">—</span><b id="mvVer">—</b><em id="mvCmp"></em></div>
+      <div><span>MEAN (MFV)</span><b><i id="vMFV">—</i><small>cm/s</small></b><em id="nMFV"></em></div>
+      <div><span>PEAK / DIAST</span><b><i id="vPSV">—</i><s>/</s><i id="vEDV">—</i><small>cm/s</small></b><em>PSV / EDV</em></div>
+      <div><span>PI</span><b><i id="vPI">—</i></b><em id="nPI"></em></div>
+      <div><span>RI</span><b><i id="vRI">—</i></b><em>resistance index</em></div>
+      <div class="mv-hr"><div><span>HR</span><b><i id="vHR">—</i><small>bpm</small></b></div><div class="mv-tr"><span>MFV · 60 S</span><svg id="mvSpark" viewBox="0 0 100 34" preserveAspectRatio="none"><polyline id="mvLine" points=""/></svg></div></div>
     </div>
   </section>
 
@@ -1120,6 +1151,7 @@ ul.umod{list-style:none;padding:0;margin:4px 0 10px}ul.umod li{padding:3px 0;fon
           <div id="navSum" class="nv-sum"></div><div class="nv-full">
           <div class="nv-h">Probe hears</div><div id="navHear"></div>
           <div class="nv-h">Model expects <span class="note" id="navN"></span></div><div id="navModel"></div></div></div></div>
+        <div class="nv-rail" id="navRail" title="Depth: drag, click or use the wheel"><div class="lab">DEPTH ▲</div><div class="nr-ticks" id="navRailT"></div><div class="nr-gate" id="navRailG"></div><div class="nr-tgt" id="navRailX" hidden><span></span></div><div class="nr-line" id="navRailL"></div><div class="nr-bub" id="navRailB">54<small>mm</small></div></div>
         <div class="nv-plan"><div class="nv-h nv-ph">Scan plan <span class="note" id="navPlanHd"></span><span id="navPlanOne" class="nv-one"></span><button class="q nv-pmin" id="navPMin" aria-label="Show less or more" title="Show less / more">–</button></div><div id="navPlan"></div></div>
       </div>
       <canvas id="usC" width="640" height="680" style="display:none"></canvas><canvas id="mapC" width="640" height="680" style="display:none"></canvas><div id="mapUI" class="usui" style="display:none"></div><div id="mapPanel" class="mappanel" style="display:none"></div><div id="usUI" class="usui" style="display:none"></div>
@@ -4560,7 +4592,7 @@ setTimeout(()=>{if(window.TCD&&window.TCD.guide)Object.assign(window.TCD.guide,{
    Solid red = where this probe actually heard flow at the gate. The fan (search) holds the echoes heard by
    the multi-gate Doppler; the ring (aim) sits on the next target and the dot shows where the beam passes. */
 const NAV={recMap:true,min:null,skull:true,fade:.55,fan:true,ring:true,uFan:true,uRing:true,pt:0,on:false,follow:true,oy:0,op:0,dist:175,last:null,saved:null,t:0,st:0,echo:[],trace:{},from:0,offer:null,offerT:0,keep:null,pop:null,popKey:'',lastU:null,lastE:0};
-const NAV_LAB={ICAsup:'ICA',TICA:'TICA',M1:'M1',M2:'M2',M2i:'M2',A1:'A1',A2:'A2',P1:'P1',P2:'P2',PCoA:'PCoA',BA:'BA'};
+const NAV_LAB={ICAsup:'ICA',TICA:'TICA',M1:'M1',M2:'M2 sup',M2i:'M2 inf',A1:'A1',A2:'A2',P1:'P1',P2:'P2',PCoA:'PCoA',BA:'BA'};
 const navKeyLab=k=>{const m=k.match(/^(.*?)([RL])?$/);return (NAV_LAB[m[1]]||m[1])+(m[2]?' '+m[2]:'');};
 function navPop(){const k=PT.anat||'';if(NAV.pop&&NAV.popKey===k)return NAV.pop;const P=r3Pop();const ids=P.ids.filter(x=>x!==PT.anat);const M={};
  for(const key of R3KEYS){const ss=[];for(const h of ids){const g=anatGeom(h);if(g&&g[key])ss.push(resN(g[key],11));}if(!ss.length)continue;
@@ -4583,7 +4615,7 @@ function navSY(){return NAV.on?(NAV.sy||0):0;}
 function navShiftM(){const s=navSX();return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,s,navSY(),0,1]);}
 function navShiftUpd(){{const pl=$('navUI').querySelector('.nv-plan'),sg=$('sg'),B=$('anaBox').getBoundingClientRect();if(pl&&sg&&sg.offsetWidth){const l=Math.round(sg.getBoundingClientRect().right-B.left+8);pl.style.left=l+'px';pl.style.maxWidth=`calc(100% - ${l+46}px)`;}
   if(pl&&pl.offsetHeight&&NAV.p0raw!=null){const top=pl.getBoundingClientRect().top-B.top,H=B.height;const ty=clamp((NAV.p0raw-(top-40))/(H/2),0,.3);const d=ty-(NAV.sy||0);if(Math.abs(d)>.004)NAV.sy=(NAV.sy||0)+d*clamp((NAV.dt||.016)*8,.1,1);}}const col=$('navUI').querySelector('.nv-col'),B=$('anaBox').getBoundingClientRect();let tg=0;
- if(col&&col.offsetWidth&&B.width){const cr=col.getBoundingClientRect().right-B.left;tg=clamp(((cr+B.width)/2)/B.width*2-1,0,.55);}
+ if(col&&col.offsetWidth&&B.width){const cr=col.getBoundingClientRect().right-B.left,rr=B.width-(($('navRail').offsetWidth||0)+60);tg=clamp(((cr+rr)/2)/B.width*2-1,-.3,.55);}
  const d=tg-(NAV.sx||0);if(Math.abs(d)>.004)NAV.sx=(NAV.sx||0)+d*clamp((NAV.dt||.016)*8,.1,1);}
 function navVP(){const T=V(cam.tx,cam.ty,cam.tz),eye=camEye();return{VP:m4mul(navShiftM(),m4mul(m4persp(36*deg,v3d.width/v3d.height,10,2000),m4look(eye,T,V(0,0,1)))),eye};}
 /* ---------- enter / leave ---------- */
@@ -4595,7 +4627,7 @@ function navLeave(){if(!NAV.on)return;NAV.on=false;NAV.sx=0;NAV.sy=0;sig3D='';co
 const _setMainNav=setMain;
 setMain=function(v){if(v==='nav'){if(!CAN('aid.nav'))return;_setMainNav('3d');if(mainView!=='3d')return;if(NAV.on){$('aqk').style.display='none';$('mvBtns').querySelectorAll('button[data-mv]').forEach(x=>x.classList.toggle('on',x.dataset.mv==='nav'));}else navEnter();return;}navLeave();_setMainNav(v);};
 /* ---------- camera that sits behind the probe ---------- */
-function navCam(){if(!G)return;const u=G.u;
+function navCam(){if(!G||NAV.gDrag)return;const u=G.u;
  if(NAV.last){const L=NAV.last;if(Math.abs(cam.yaw-L.yaw)>.01||Math.abs(cam.pitch-L.pitch)>.01){NAV.oy+=cam.yaw-L.yaw;NAV.op=clamp(NAV.op+cam.pitch-L.pitch,-45,30);}if(Math.abs(cam.dist-L.dist)>.01)NAV.dist=cam.dist;}
  if(!NAV.follow){NAV.last={yaw:cam.yaw,pitch:cam.pitch,dist:cam.dist};return;}
  let hb=V(-u.x,-u.y,0);if(len(hb)<.3)hb=V(0,-1,0);hb=norm(hb);const oy=NAV.oy*deg,c=Math.cos(oy),s=Math.sin(oy);hb=V(hb.x*c-hb.y*s,hb.x*s+hb.y*c,0);
@@ -4627,7 +4659,7 @@ function navDraw(){const C=$('navC'),W=v3d.clientWidth,H=v3d.clientHeight;if(!W|
  const eyeH=(()=>{const M=poseM();const e=eye;return V(M[0][0]*e.x+M[1][0]*e.y+M[2][0]*e.z,M[0][1]*e.x+M[1][1]*e.y+M[2][1]*e.z,M[0][2]*e.x+M[1][2]*e.y+M[2][2]*e.z);})();
  const k1=(()=>{const a=pj(add(G.P,mul(G.u,st.depth))),b=pj(add(add(G.P,mul(G.u,st.depth)),V(0,0,1)));return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):3;})();
  const line=(pts,col,w,dash,alpha)=>{const q=pts.map(pj);if(q.some(x=>!x))return;c.globalAlpha=alpha??1;c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();q.forEach((x,i)=>i?c.lineTo(x[0],x[1]):c.moveTo(x[0],x[1]));c.stroke();c.setLineDash([]);c.globalAlpha=1;};
- const placed=[];const ltxt=(t,x,y,col)=>{const w=c.measureText(t).width+4;for(let k=0;k<4;k++){const yy=y+k*14;if(!placed.some(r=>x<r[0]+r[2]&&x+w>r[0]&&yy-11<r[1]+13&&yy+2>r[1]-11+0)){placed.push([x,yy-11,w]);txt(t,x,yy,col);return true;}}return false;};
+ const placed=[];const ltxt=(t,x,y,col)=>{const w=c.measureText(t).width+4;x=clamp(x,4,W-w-4);for(let k=0;k<4;k++){const yy=y+k*14;if(!placed.some(r=>x<r[0]+r[2]&&x+w>r[0]&&yy-11<r[1]+13&&yy+2>r[1]-11+0)){placed.push([x,yy-11,w]);txt(t,x,yy,col);return true;}}return false;};
  const txt=(t,x,y,col,al)=>{c.textAlign=al||'left';c.lineWidth=2.5;c.strokeStyle='rgba(3,4,5,.9)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);c.textAlign='left';};
  c.fillStyle=`rgba(3,5,8,${NAV.fade})`;c.fillRect(0,0,W,H);
  c.font='12px Roboto, Arial, sans-serif';c.lineCap='round';c.lineJoin='round';
@@ -4650,15 +4682,27 @@ function navDraw(){const C=$('navC'),W=v3d.clientWidth,H=v3d.clientHeight;if(!W|
   line(s.a,col,Math.max(5,sp*2*kk),null,al*.16);line(s.a,'#2a0503',w+2.5,null,al);line(s.a,col,w,null,al);line(s.a,'#ffffff',Math.max(.8,w*.28),null,al*.22);}
  /* echoes heard by the multi-gate Doppler (red toward, blue away), fading */
  const now=performance.now()/1000;for(const e of NAV.echo){const q=pj(e.p);if(!q)continue;const f=clamp(1-(now-e.t)/15,0,1);c.globalAlpha=.25+.65*f;c.fillStyle=e.s>0?'#ff4d4d':'#5aa9ff';c.beginPath();c.arc(q[0],q[1],1.6+e.a*4,0,7);c.fill();}c.globalAlpha=1;
- /* trace: where this probe heard flow at the gate, solid */
- for(const k in NAV.trace){const L=NAV.trace[k];if(L.length<2)continue;let pts=L.map(x=>x.p);
-  pts.sort((a,b)=>len(sub(a,G.P))-len(sub(b,G.P)));
-  line(pts,'rgba(255,225,77,.35)',Math.max(8,3.4*k1)+8);line(pts,'#ff3b1f',Math.max(5,3.4*k1));
-  const ds=L.map(x=>len(sub(x.p,G.P)));const mid=pj(pts[pts.length>>1]);if(mid)ltxt(`${navKeyLab(k)} · heard ${Math.round(Math.min(...ds))}–${Math.round(Math.max(...ds))}`,mid[0]+12,mid[1]+16,'#ff8a7a');}
+ /* raw detections: faint dots only (no connecting line); dots far from both the fitted course and the model are dropped */
+ const FIT=NAV.fit;
+ for(const k in NAV.trace){const L=NAV.trace[k];const ref=(FIT&&FIT.STAT[k]&&FIT.STAT[k].smp)||M[k];const lim=Math.max(4,2.5*(S[k]||3));
+  for(const q of L){let d=1e9;if(ref)for(let i=0;i<ref.length-1;i++)d=Math.min(d,ptSeg(q.p,ref[i],ref[i+1]));if(ref&&d>lim)continue;const z=pj(q.p);if(!z)continue;
+   c.globalAlpha=.4;c.fillStyle='#ff8a7a';c.beginPath();c.arc(z[0],z[1],2.2,0,7);c.fill();}}c.globalAlpha=1;
+ /* integrated course from the Vessel map fit: one smooth line per vessel, ordered along the vessel; measured part solid, the rest dashed */
+ NAV.fitLab=[];if(FIT){for(const k of Object.keys(FIT.STAT)){const F=FIT.STAT[k];if(!F||!F.smp||!F.st)continue;const mi=F.st.map((x,i)=>x==='m'?i:-1).filter(i=>i>=0);if(!mi.length)continue;
+  /* the vessel at the gate and the next one stand out; the scanned side is normal; the far side is muted */
+  const em=k===curKey||k===nxKey,far=/[RL]$/.test(k)&&k.slice(-1)!==st.side&&WIN[st.win].sided;const P=F.smp,w=em?Math.max(4.5,3.2*k1):Math.max(2.5,2*k1);
+  line(P,far?'rgba(200,101,90,.5)':'#ff6a5a',1.2,[5,4],far?.5:.75);
+  if(em)for(let i=0;i<P.length-1;i++){if(F.st[i]!=='m'&&F.st[i+1]!=='m')continue;line([P[i],P[i+1]],'rgba(255,225,77,.3)',w+8);}
+  for(let i=0;i<P.length-1;i++){if(F.st[i]!=='m'&&F.st[i+1]!=='m')continue;line([P[i],P[i+1]],far?'rgba(255,90,70,.45)':'#ff3b1f',w);}
+  if(far&&!em)continue;
+  const ds=mi.map(i=>len(sub(P[i],G.P)));const mid=pj(P[mi[mi.length>>1]]);if(mid)NAV.fitLab.push([`${navKeyLab(k)} · measured ${Math.round(Math.min(...ds))}–${Math.round(Math.max(...ds))}`,mid[0]+12,mid[1]+16,k]);}}
+ for(const l of NAV.fitLab)ltxt(l[0],l[1],l[2],'#ff8a7a');
  /* labels for the emphasised and main vessels */
  for(const s of segs){if(s.k===nxKey&&NAV.ringOn)continue;if(!(s.k===nxKey||s.k===curKey||/^(TICA|ICAsup|BA|M2R|M2L|P1|A1)/.test(s.k)))continue;if(/L$/.test(s.k)&&!(s.k===nxKey||s.k===curKey)&&st.side==='R')continue;if(/R$/.test(s.k)&&!(s.k===nxKey||s.k===curKey)&&st.side==='L')continue;
-  if(NAV.trace[s.k]&&NAV.trace[s.k].length>1)continue;const q=pj(s.a[7]);if(q)ltxt(navKeyLab(s.k),q[0]+8,q[1]-6,s.k===nxKey?'#ffcf7a':'#d8a39b');}
- {const a=pj(add(G.P,mul(u,st.depth-st.sv/2))),b=pj(add(G.P,mul(u,st.depth+st.sv/2)));if(a&&b){c.strokeStyle='#0b1520';c.lineWidth=Math.max(7,3.2*k1)+2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.strokeStyle='#ffe14d';c.lineWidth=Math.max(7,3.2*k1);c.stroke();}}
+  if(NAV.fitLab&&NAV.fitLab.some(l=>l[3]===s.k))continue;const q=pj(s.a[7]);if(q)ltxt(navKeyLab(s.k),q[0]+8,q[1]-6,s.k===nxKey?'#ffcf7a':'#d8a39b');}
+ /* the gate (sample volume): as long as the gate and as wide as the beam at that depth */
+ {const a=pj(add(G.P,mul(u,st.depth-st.sv/2))),b=pj(add(G.P,mul(u,st.depth+st.sv/2)));NAV.gs=null;if(a&&b){const gw=Math.max(3,2*beamHW(st.depth)*k1);c.lineCap='butt';
+  c.strokeStyle='#0b1520';c.lineWidth=gw+2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.strokeStyle=NAV.gDrag?'#fff27a':'#ffe14d';c.lineWidth=gw;c.stroke();c.lineCap='round';NAV.gs=[a,b,gw];}}
  /* ring (aim) on the next target; the dot is where the beam passes at that depth */
  NAV.aim=null;NAV.ringOn=false;if(nx&&NAV.ring){const a=gdAim(nx);if(a.m&&st.win===a.win&&(!WIN[a.win].sided||st.side===a.sd)){const t=pj(a.m),dd=len(sub(a.m,G.P)),b=pj(add(G.P,mul(u,dd)));
   if(t&&b){const off=len(sub(add(G.P,mul(u,dd)),a.m));const ok=off<3;const RR=26;c.lineWidth=1.6;c.strokeStyle=ok?'#36d07c':'#ffb547';c.fillStyle='rgba(11,21,32,.45)';
@@ -4696,8 +4740,13 @@ function navOffer(dt){const nx=gdNext();if(!dom||dom.a<.15){NAV.offerT=0;return;
 $('navPlan').addEventListener('click',e=>{if(e.target.id==='navRe'&&NAV.offer){NAV.from=PROTO.indexOf(NAV.offer)+(NAV.offer.rec?1:0);NAV.offer=null;NAV.keep=null;try{renderProto();gdUpdate();}catch(_){}}
  else if(e.target.id==='navKeep'){NAV.keep=NAV.offer;NAV.offer=null;}navPanel();});
 $('navFollow').addEventListener('change',e=>{NAV.follow=e.target.checked;if(NAV.follow){NAV.oy=0;NAV.op=0;NAV.last=null;}});
-function navTick(dt){NAV.dt=dt;zmTick(dt);if(NAV.on)navShiftUpd();NAV.pt+=dt;if(NAV.pt>.5){NAV.pt=0;navPerms();}const pid=(PT.id||'')+'|'+(PT.anat||'');if(NAV.pid!==pid){NAV.pid=pid;navResetEvidence();}if(!NAV.on)return;navOffer(dt);navCam();NAV.st+=dt;const now=performance.now()/1000;if(NAV.st>.1){NAV.st=0;navSample(now);}NAV.t+=dt;if(NAV.t<.066)return;NAV.t=0;navDraw();navPanel();}
-function navResetEvidence(){NAV.echo=[];NAV.trace={};NAV.offer=null;NAV.keep=null;NAV.from=0;NAV.pop=null;}
+function navFitTick(dt){NAV.ft=(NAV.ft||0)+dt;if(!R3.L||!R3.frames){NAV.fit=null;return;}
+ /* refit only while the hand is still for a moment, so the short pause of the fit is not felt during scanning */
+ const pose=[st.yaw,st.pitch,st.depth,st.win,st.side].join();if(pose!==NAV.fpose){NAV.fpose=pose;NAV.still=0;}else NAV.still=(NAV.still||0)+dt;
+ if(NAV.ft<(NAV.fiv||1.5)||(NAV.fit&&NAV.still<.6))return;NAV.ft=0;
+ if(R3.dirtyFit||!R3.fit){const t=performance.now();try{r3Fit();}catch(e){console.error(e);}const ms=performance.now()-t;NAV.fitMs=ms;NAV.fiv=clamp(ms/40,1.5,6);}NAV.fit=R3.fit;}
+function navTick(dt){NAV.dt=dt;zmTick(dt);if(NAV.on)navDepUI();if(NAV.on)navFitTick(dt);if(NAV.on)navShiftUpd();NAV.pt+=dt;if(NAV.pt>.5){NAV.pt=0;navPerms();}const pid=(PT.id||'')+'|'+(PT.anat||'');if(NAV.pid!==pid){NAV.pid=pid;navResetEvidence();}if(!NAV.on)return;navOffer(dt);navCam();NAV.st+=dt;const now=performance.now()/1000;if(NAV.st>.1){NAV.st=0;navSample(now);}NAV.t+=dt;if(NAV.t<.066)return;NAV.t=0;navDraw();navPanel();}
+function navResetEvidence(){NAV.echo=[];NAV.trace={};NAV.fit=null;NAV.offer=null;NAV.keep=null;NAV.from=0;NAV.pop=null;}
 setTimeout(()=>{if(window.TCD)window.TCD.nav={NAV,draw:navDraw,panel:navPanel,pop:navPop,route:navRoute,reset:navResetEvidence};},0);
 
 /* ---------- Close-up: a region of interest on the anatomy view, magnified live ----------
@@ -4774,6 +4823,7 @@ HELP.nav=()=>`<b>Navigator</b>: a 3D view that sits behind the probe, so the bea
 <b>Fan</b> (search): echoes heard along the beam, red toward the probe, blue away; they fade after 15 s.<br>
 <b>Ring</b> (aim): the next vessel of the plan. The yellow dot is where your beam passes at that depth: bring it into the ring; it turns green.<br>
 <b>Scan plan</b>: protocol order; if you go elsewhere it offers a new route. <b>⌕</b>: drag a box for a close-up (right-drag in 2D views).<br>
+<b>Depth</b>: the rail on the right (drag, click or wheel), or drag the yellow gate along the beam. The yellow band and the gate on the beam follow the gate size set above; the dashed mark is the next vessel's expected depth.<br>
 <b>Map</b> on: what you scan also builds the Vessel map.
 <div style="display:flex;gap:6px;margin-top:8px"><button class="sm on" id="navDemoB">▶ Show me (live demo)</button><button class="sm" id="navTourB">Tour of the screen</button></div>`;
 const NAV_TOUR=[
@@ -4784,6 +4834,7 @@ const NAV_TOUR=[
  ['#navFanSpot','Fan (search)','The plane of the beam. Every flow heard along the beam leaves a dot: red toward, blue away. Sweep slowly and watch where dots appear.'],
  ['#navRingSpot','Ring (aim)','The next vessel. The yellow dot is where your beam passes at that depth. Bring it into the ring; green means on target, then listen.'],
  ['#navUI .nv-plan','Scan plan','Protocol order. If you find another vessel first, it offers a new route from there, like a satnav.'],
+ ['#navRail','Depth','Drag or click the rail, or turn the wheel on it. The yellow band is the gate; the dashed mark is where the model expects the next vessel. Useful when the depth graph is hidden.'],
  ['#zmBtn','Close-up','Press, then drag a box on the view to magnify it. In the 2D views you can right-drag instead.'],
  ['#mmSw','Depth graph or Navigator','When you are used to it, the Navigator can take the place of the depth graph.']];
 let NAV_TOUR_SAVED=null;
@@ -4797,7 +4848,7 @@ function ndMove(to,ms){return new Promise(r=>{const fr={yaw:st.yaw,pitch:st.pitc
   const k=ND.skip?1:clamp((performance.now()-t0)/ms,0,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;for(const q in to){st[q]=Math.round((fr[q]+(to[q]-fr[q])*e)*10)/10;}st.depth=Math.round(st.depth);dirty=true;if(k>=1)return r();requestAnimationFrame(f);};f();});}
 function ndCap(k,t){$('ndK').textContent=k;$('ndT').innerHTML=t;}
 async function navDemo(){if(ND.on)return;if(!CAN('aid.nav'))return;ND.on=true;ND.pause=false;
- const save={rec:PROTO.map(p=>p.rec),hold:PROTO.map(p=>p.hold),from:NAV.from,keep:NAV.keep,st:{win:st.win,side:st.side,yaw:st.yaw,pitch:st.pitch,depth:st.depth,off:st.off,fo:st.fo},r3rec:R3.rec,zm:ZM.roi};
+ const save={rec:PROTO.map(p=>p.rec),hold:PROTO.map(p=>p.hold),from:NAV.from,keep:NAV.keep,st:{win:st.win,side:st.side,yaw:st.yaw,pitch:st.pitch,depth:st.depth,off:st.off,fo:st.fo},r3rec:R3.rec,zm:ZM.roi,r3:R3.L?{L:R3.L.slice(),NEG:R3.NEG.slice(),VX:new Map(R3.VX),pts:R3.pts.slice(),frames:R3.frames,fit:R3.fit}:null};
  /* the demo must not leave events, protocol results or recordings in the user's history */
  save.ev=window.SC_EVENT;save.pr=window.SC_PROTO;window.SC_EVENT=null;window.SC_PROTO=null;
  PROTO.forEach(p=>{p.rec=null;p.hold=0;});NAV.from=0;NAV.keep=null;NAV.offer=null;navResetEvidence();NAV.pid=(PT.id||'')+'|'+(PT.anat||'');
@@ -4819,12 +4870,101 @@ async function navDemo(){if(ND.on)return;if(!CAN('aid.nav'))return;ND.on=true;ND
  /* put things back */
  ND.on=false;window.SC_EVENT=save.ev;window.SC_PROTO=save.pr;document.body.classList.remove('nav-demo');$('navDemo').style.display='none';
  PROTO.forEach((p,i)=>{p.rec=save.rec[i];p.hold=save.hold[i];});NAV.from=save.from;NAV.keep=save.keep;NAV.offer=null;navResetEvidence();
- Object.assign(st,save.st);SMO.yaw=null;R3.rec=save.r3rec;if(!save.zm)zmClose();dirty=true;try{renderProto();gdUpdate();}catch(_){}}
+ Object.assign(st,save.st);SMO.yaw=null;R3.rec=save.r3rec;if(save.r3)Object.assign(R3,save.r3);else r3Reset();R3.dirtyFit=false;NAV.fit=R3.fit;if(!save.zm)zmClose();dirty=true;try{renderProto();gdUpdate();}catch(_){}}
 $('ndPause').addEventListener('click',()=>{ND.pause=!ND.pause;$('ndPause').textContent=ND.pause?'Play':'Pause';});
 $('ndNext').addEventListener('click',()=>{ND.skip=true;ND.pause=false;$('ndPause').textContent='Pause';});
 $('ndStop').addEventListener('click',()=>{ND.on=false;});
 setTimeout(()=>{if(window.TCD&&window.TCD.nav){window.TCD.nav.demo=navDemo;window.TCD.nav.tour=navTour;window.TCD.nav.ND=ND;}},0);
 $('navPMin').addEventListener('click',()=>{NAV.pmin=!$('navUI').querySelector('.nv-plan').classList.contains('min');navPanel();});
+
+/* ---------- depth rail in the Navigator (like the phone): drag, click or wheel; the band shows the gate ----------
+   The yellow gate on the beam also follows the gate size; it can be dragged or wheeled too. */
+const navRY=d=>{const r=$('navRail'),h=r.clientHeight;return h-(clamp(d,20,130)-20)/110*h;};
+function navRailTicks(){const T=$('navRailT'),h=$('navRail').clientHeight;if(!h||T.dataset.h==h)return;T.dataset.h=h;T.innerHTML='';
+ for(let d=20;d<=130;d+=5){const y=navRY(d);const t=document.createElement('div');t.className='nr-tk';t.style.top=y+'px';t.style.width=(d%10?8:14)+'px';if(d%10===0)t.style.background='#8a949b';T.appendChild(t);
+  if(d%20===0){const n=document.createElement('div');n.className='nr-tn';n.style.top=y+'px';n.textContent=d;T.appendChild(n);}}}
+function navDepUI(){if(!NAV.on)return;navRailTicks();const y=navRY(st.depth);$('navRailL').style.top=y+'px';$('navRailB').style.top=y+'px';const bt=String(st.depth);if($('navRailB').dataset.v!==bt){$('navRailB').innerHTML=bt+'<small>mm</small>';$('navRailB').dataset.v=bt;}
+ const g=$('navRailG'),y0=navRY(st.depth+st.sv/2),y1=navRY(st.depth-st.sv/2);g.style.top=y0+'px';g.style.height=Math.max(2,y1-y0)+'px';
+ const nx=gdNext(),X=$('navRailX');if(nx&&NAV.ring){const a=gdAim(nx);if(a.m&&st.win===a.win&&(!WIN[a.win].sided||st.side===a.sd)){X.hidden=false;X.style.top=navRY(a.depth)+'px';const t=pName(nx)+' '+a.depth;if(X.firstChild.textContent!==t)X.firstChild.textContent=t;}else X.hidden=true;}else X.hidden=true;}
+{const R=$('navRail');const set=e=>{const r=R.getBoundingClientRect();const d=Math.round(20+(1-(e.clientY-r.top)/r.height)*110);const nd=clamp(d,20,130);if(nd!==st.depth){st.depth=nd;dirty=true;navDepUI();}};
+ R.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();try{R.setPointerCapture(e.pointerId);}catch(_){}R.dataset.drag=1;NAV.gDrag=true;set(e);});
+ R.addEventListener('pointermove',e=>{if(R.dataset.drag)set(e);});
+ const end=()=>{delete R.dataset.drag;NAV.gDrag=false;NAV.camT=null;};R.addEventListener('pointerup',end);R.addEventListener('pointercancel',end);
+ R.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const dl=e.deltaY||e.deltaX;if(!dl)return;st.depth=clamp(st.depth+(dl<0?1:-1),20,130);dirty=true;navDepUI();},{passive:false});}
+function navStep(k,d){if(k==='depth')st.depth=clamp(st.depth+d,20,130);dirty=true;navDepUI();}
+function navNearGate(cx,cy){const g=NAV.gs;if(!g)return false;const R=v3d.getBoundingClientRect(),x=cx-R.left,y=cy-R.top;const [a,b,w]=g;const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1;const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/L2,-.4,1.4);return Math.hypot(a[0]+t*dx-x,a[1]+t*dy-y)<Math.max(10,w/2+6);}
+function navDepthAt(cx,cy){const r=ray3D(cx,cy);const u=G.u,w0=sub(G.P,r.o);const a=dot(u,u),b=dot(u,r.d),c=dot(r.d,r.d),d=dot(u,w0),e=dot(r.d,w0);const den=a*c-b*b;if(Math.abs(den)<1e-6)return null;return (b*e-c*d)/den;}
+$('anaBox').addEventListener('pointerdown',e=>{if(!NAV.on||e.button!==0||ZM.arm)return;if(!navNearGate(e.clientX,e.clientY))return;NAV.gDrag=true;e.stopPropagation();e.preventDefault();
+ /* relative drag along the beam as drawn when the drag starts; the camera holds still meanwhile */
+ const [a,b]=NAV.gs,dx=b[0]-a[0],dy=b[1]-a[1],Lp=Math.hypot(dx,dy)||1,ux=dx/Lp,uy=dy/Lp,ppm=Lp/st.sv,x0=e.clientX,y0=e.clientY,d0=st.depth;
+ const mv=ev=>{const mm=((ev.clientX-x0)*ux+(ev.clientY-y0)*uy)/ppm;const nd=clamp(Math.round(d0+mm),20,130);if(nd!==st.depth){st.depth=nd;dirty=true;navDepUI();}};
+ const up=()=>{NAV.gDrag=false;NAV.camT=null;window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',up,true);};
+ window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',up,true);},true);
+$('anaBox').addEventListener('pointermove',e=>{if(!NAV.on||NAV.gDrag)return;const n=navNearGate(e.clientX,e.clientY);v3d.style.cursor=n?'ns-resize':'';});
+$('anaBox').addEventListener('wheel',e=>{if(!NAV.on)return;if(!(e.altKey||navNearGate(e.clientX,e.clientY)))return;e.preventDefault();e.stopPropagation();const dl=e.deltaY||e.deltaX;if(!dl)return;navStep('depth',dl<0?1:-1);},{capture:true,passive:false});
+
+/* ---------- control bar: range bars, hold to repeat, drag on the value, double-click to type ---------- */
+const PB={rep:null,fired:false,tipShown:false};
+const PB_RANGE={depth:[20,130],gate:[4,15],power:[10,100],gain:[.3,2.5],base:[-6,4]};
+function pbVal(k){return k==='depth'?st.depth:k==='gate'?st.sv:k==='power'?st.power:k==='gain'?st.gain:k==='base'?st.base:st.scale;}
+function pbFrac(k){if(k==='scale'){const i=SCALES.indexOf(st.scale);return (i<0?3:i)/(SCALES.length-1);}const r=PB_RANGE[k];return clamp((pbVal(k)-r[0])/(r[1]-r[0]),0,1);}
+function pbBars(){for(const k of['depth','gate','power','gain','scale','base']){const e=$('rb_'+k);if(e)e.style.width=(pbFrac(k)*100).toFixed(1)+'%';}}
+const _updateParamsPB=updateParams;updateParams=function(){_updateParamsPB();pbBars();};
+function pbStep(k,d){const b=$('params').querySelector(`button[data-pp="${k}"][data-d="${d}"]`);if(b){PB.fired=true;b.click();PB.fired=false;}try{updateParams();}catch(_){}}
+/* hold ▲/▼ to repeat; the click that ends a hold does not add one more step */
+$('params').addEventListener('pointerdown',e=>{const b=e.target.closest('.ud button');if(!b)return;b.classList.add('on');pbTip(b);clearTimeout(PB.rep);clearInterval(PB.rep);PB.held=false;
+ PB.rep=setTimeout(()=>{PB.held=true;PB.rep=setInterval(()=>pbStep(b.dataset.pp,+b.dataset.d),80);},380);});
+const pbStop=()=>{clearTimeout(PB.rep);clearInterval(PB.rep);PB.rep=null;$('params').querySelectorAll('.ud button.on').forEach(x=>x.classList.remove('on'));};
+['pointerup','pointerleave','pointercancel'].forEach(ev=>$('params').addEventListener(ev,pbStop));
+$('params').addEventListener('click',e=>{if(PB.fired)return;const b=e.target.closest('.ud button');if(b&&PB.held){e.stopImmediatePropagation();PB.held=false;}},true);
+/* a short tip the first time (once per browser) */
+function pbTip(b){let seen=false;try{seen=localStorage.getItem('sc.pbTip')==='1';}catch(_){}if(seen||PB.tipShown)return;PB.tipShown=true;try{localStorage.setItem('sc.pbTip','1');}catch(_){}
+ const r=b.getBoundingClientRect(),t=document.createElement('div');t.className='pv-tip';t.innerHTML='<b>▲ / ▼</b>: one step. Hold to repeat.<br><b>Drag on the value</b> left or right to change it fast.<br><b>Double-click the value</b> to type it.';
+ document.body.appendChild(t);const w=t.offsetWidth;t.style.left=clamp(r.left-w/2,8,innerWidth-w-8)+'px';t.style.top=(r.bottom+8)+'px';const kill=()=>{t.remove();removeEventListener('pointerdown',kill,true);};setTimeout(()=>addEventListener('pointerdown',kill,true),50);setTimeout(kill,6000);}
+/* drag on a value: every 8 px is one step; a bubble shows the value */
+$('params').addEventListener('pointerdown',e=>{const v=e.target.closest('b.pv');if(!v||e.button!==0)return;const k=v.dataset.pp;e.preventDefault();try{v.setPointerCapture(e.pointerId);}catch(_){}
+ const x0=e.clientX;let n0=0;const bub=document.createElement('div');bub.className='pv-bub';const pc=v.closest('.pc');bub.style.background=pc.classList.contains('g-dop')?'#5aa9ff':pc.classList.contains('g-disp')?'#c9d0d4':'#ffd23f';
+ const show=()=>{const r=v.getBoundingClientRect();bub.style.left=(r.left+r.width/2)+'px';bub.style.top=(r.bottom+6)+'px';bub.textContent='↔ '+v.textContent.trim();};
+ let moved=false;const mv=ev=>{const n=Math.trunc((ev.clientX-x0)/8);if(n!==n0){if(!moved){moved=true;document.body.appendChild(bub);}const d=n>n0?1:-1;for(let i=0;i<Math.abs(n-n0);i++)pbStep(k,d);n0=n;show();}};
+ const up=()=>{v.removeEventListener('pointermove',mv);v.removeEventListener('pointerup',up);v.removeEventListener('pointercancel',up);bub.remove();};
+ v.addEventListener('pointermove',mv);v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);});
+/* double-click a value to type it */
+$('params').addEventListener('dblclick',e=>{const v=e.target.closest('b.pv');if(!v)return;const k=v.dataset.pp;const cur=k==='gain'?Math.round(st.gain*100):pbVal(k);
+ const inp=document.createElement('input');inp.type='number';inp.className='pin';inp.value=cur;v.style.display='none';v.after(inp);inp.focus();inp.select();
+ let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const x=parseFloat(inp.value);if(isFinite(x)){if(k==='depth')st.depth=clamp(Math.round(x),20,130);else if(k==='gate')st.sv=clamp(Math.round(x),4,15);else if(k==='power')st.power=clamp(Math.round(x/10)*10,10,100);
+   else if(k==='gain')st.gain=clamp(Math.round(x/5)*5/100,.3,2.5);else if(k==='base'){st.base=clamp(Math.round(x),-6,4);sizeBase();}else if(k==='scale'){st.scale=SCALES.reduce((a,s)=>Math.abs(s-x)<Math.abs(a-x)?s:a,SCALES[0]);sizeBase();}dirty=true;}}
+  inp.remove();v.style.display='';try{updateParams();}catch(_){}};
+ inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')done(true);else if(ev.key==='Escape')done(false);ev.stopPropagation();});inp.addEventListener('blur',()=>done(true));});
+setTimeout(()=>{try{updateParams();}catch(_){}},0);
+
+/* ---------- measurement bar: the verdict for the vessel at the gate, norms under the numbers, MFV trend ---------- */
+const MB={hist:[],t:0};
+const mbRange=s=>{const m=String(s||'').match(/([\d.]+)\s*[–-]\s*([\d.]+)/);return m?[+m[1],+m[2]]:null;};
+function mbSet(id,html,cls){const e=$(id);if(!e)return;if(e.dataset.h!==html+cls){e.innerHTML=html;e.className=cls||'';e.dataset.h=html+cls;}}
+function mbUpdate(){const hideN=st.blind||document.body.classList.contains('work-mode');
+ if(!dom){mbSet('mvHd',esc((WIN[st.win].sided?st.side+' ':'')+WIN[st.win].n.toUpperCase()));mbSet('mvVer','No signal','');mbSet('mvCmp','','');mbSet('nMFV','','');mbSet('nPI','','');return;}
+ const s=dom.stats,N=NORMS[dom.v.key];const mfv=Math.abs(s.mfv),pi=s.pi;
+ const dir=dom.k>0?'toward':'away';
+ if(hideN){mbSet('mvHd',`${st.depth} MM · ${dir.toUpperCase()}`);mbSet('mvVer','Exam mode','');mbSet('mvCmp','identify the vessel yourself','');mbSet('nMFV','','');mbSet('nPI','','');return;}
+ /* norms of the vessel at the gate: MFV mean ± 2 SD (or ±30% where no SD is given), PI from its own range or 0.6–1.1 */
+ const lo=N.sd?N.mfv-2*N.sd:N.mfv*.7,hi=N.sd?N.mfv+2*N.sd:N.mfv*1.3,pr=mbRange(N.piR)||[.6,1.1];
+ const okM=mfv>=lo&&mfv<=hi,okP=pi>=pr[0]&&pi<=pr[1];
+ mbSet('nMFV',`${okM?'✓':'!'} normal ${mfvTxt(N)}`,okM?'ok':'out');mbSet('nPI',`${okP?'✓':'!'} ${pr[0]}–${pr[1]}`,okP?'ok':'out');
+ mbSet('mvHd',esc(`${vName(dom.v,true)} · ${st.depth} mm ${dom.k>0?'→':'←'}`));$('mvHd').title=dom.k>0?'flow toward the probe':'flow away from the probe';
+ const issues=[];if(!okM)issues.push(mfv>hi?'MFV high':'MFV low');if(!okP)issues.push(pi>pr[1]?'PI high':'PI low');
+ mbSet('mvVer',issues.length?esc(issues.join(' · ')):'Within normal limits',issues.length?'out':'ok');
+ /* the same vessel on the other side, if it is in the protocol already */
+ let cmp='';if(dom.v.side==='R'||dom.v.side==='L'){const o=dom.v.side==='R'?'L':'R';const p=PROTO.find(q=>q.k===dom.v.key&&q.sd===o&&q.rec);
+  if(p){const d=(mfv-Math.abs(p.rec.mfv))/Math.abs(p.rec.mfv)*100;cmp=`vs ${o} side: MFV ${d>=0?'+':'−'}${Math.abs(Math.round(d))}% · ${Math.abs(d)<20?'symmetric':'asymmetric'}`;}else cmp=`${o} side: not recorded yet`;}
+ mbSet('mvCmp',esc(cmp),'');}
+const _updateValuesMB=updateValues;updateValues=function(){_updateValuesMB();try{mbUpdate();}catch(e){console.error(e);}};
+/* MFV trend: one sample a second, last 60 s */
+setInterval(()=>{if(document.hidden)return;const v=dom&&!st.frozen&&dom.stats?Math.abs(dom.stats.mfv):null;MB.hist.push(v);if(MB.hist.length>60)MB.hist.shift();
+ const H=MB.hist,vals=H.filter(x=>x!=null);const L=$('mvLine');if(!L)return;if(vals.length<2){L.setAttribute('points','');return;}
+ const mn=Math.min(...vals),mx=Math.max(...vals),rg=Math.max(5,mx-mn);let pts=[];H.forEach((x,i)=>{if(x==null)return;pts.push(`${(i/(59)*100).toFixed(1)},${(30-(x-mn)/rg*24).toFixed(1)}`);});L.setAttribute('points',pts.join(' '));},1000);
+setTimeout(()=>{try{mbUpdate();}catch(_){}},0);
+/* narrow bar: drop the verdict card and trend; very narrow: three per row */
+{const m=$('meas');const fit=()=>{const w=m.clientWidth;m.classList.toggle('mb-m',w>=640&&w<780);m.classList.toggle('mb-n',w<640);m.classList.toggle('mb-t',w<480);};if(window.ResizeObserver)new ResizeObserver(fit).observe(m);addEventListener('resize',fit);setTimeout(fit,0);}
 
 /* loop */
 let last=performance.now(),acc=0,valT=0;
